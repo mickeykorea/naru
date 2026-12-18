@@ -29,9 +29,12 @@
         "hooks": [
           {
             "type": "command",
-            "command": "$CLAUDE_PROJECT_DIR/.claude/hooks/stop-verify.sh",
+            "command": "bash",
+            "args": [
+              "${CLAUDE_PROJECT_DIR}/.claude/hooks/on-stop.sh"
+            ],
             "timeout": 300,
-            "statusMessage": "Running final verification..."
+            "statusMessage": "Running scripts/check.sh..."
           }
         ]
       }
@@ -48,6 +51,13 @@
           }
         ]
       }
+    ]
+  },
+  "permissions": {
+    "deny": [
+      "Edit(/.claude/hooks/**)",
+      "Edit(/.claude/settings*.json)",
+      "Edit(/scripts/check.sh)"
     ]
   }
 }
